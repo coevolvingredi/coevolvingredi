@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html>
+
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+      font-family: 'Ubuntu', sans-serif;
+      font-size: 10px; /* Adjust this value to make text larger or smaller */
+  }
+</style>
+
+<style>
+  .teal {
+    color: teal;
+  }
+</style>
+
+<style>
+  .purple {
+    color: purple;
+  }
+</style>
+
+<style>
+  /* Style for floating image */
+  .right-float {
+    float: right;
+    width: 470px;
+    height: auto;
+    margin: 0 0 10px 10px;
+  }
+</style>
+
+<style>
+  /* Style for floating image */
+  .left-float {
+    float: left;
+    width: 500px;
+    height: auto;
+    margin: 0 0 10px 10px;
+  }
+</style>
+
+<script type="text/javascript">
+  MathJax = {
+    tex: {
+      inlineMath: [['\\(','\\)'], ['$', '$']],
+      displayMath: [['\\[','\\]'], ['$$','$$']],
+      packages: { '[+]': ['colorv2'] }
+
+    }
+  };
+</script>
+
+
+<script type="text/javascript" async
+src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
+
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners -->
+  <meta name="description" content="CoReDi: Coevolving Representations in Joint Image-Feature Diffusion">
+  <meta property="og:title" content="CoReDi"/>
+  <meta property="og:description" content="Coevolving Representations in Joint Image-Feature Diffusion"/>
+  <meta property="og:url" content="https://zelaki.github.io/CoReDi"/>
+  <meta property="og:image" content="static/images/teaser.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="610"/>
+
+  <meta name="twitter:image" content="static/images/teaser.png">
+  <meta name="keywords" content="diffusion models, representation learning, joint image-feature diffusion, generative modeling, coevolving representations">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CoReDi: Coevolving Representations in Joint Image-Feature Diffusion</title>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+<body>
+
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+
+            <h2 class="title is-1 publication-title">
+               <span class="texttt">CoReDi</span>: Coevolving Representations in <br>
+               Joint Image-Feature Diffusion
+            </h2>
+
+
+            <style>
+              .texttt {
+                font-family: Consolas; /* Monospace font */
+                font-size: 1em;
+                color: rgb(173, 14, 62);
+                letter-spacing: 0;
+              }
+            </style>
+
+            <div class="is-size-4 publication-authors" style="font-size: 2rem; font-weight: bold;">
+              <!-- Paper authors -->
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=a5vkWc8AAAAJ&hl=en" target="_blank">Theodoros Kouzelis</a><sup>1,3</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.fr/citations?user=7atfg7EAAAAJ&hl=en" target="_blank">Spyros Gidaris</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=xCPoT4EAAAAJ&hl=en" target="_blank">Nikos Komodakis</a><sup>1,4,5</sup>
+              </span>
+            </div>
+
+
+                <br>
+
+                <div class="is-size-6 publication-authors">
+                  <span>1. Archimedes/Athena RC</span> |
+                  <span>2. valeo.ai</span> |
+                  <span>3. National Technical University of Athens</span> |
+                  <span>4. University of Crete</span>
+                  <br>
+                  <span>5. IACM-Forth</span>
+                </div>
+
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+
+
+              <!-- Github link -->
+              <span class="link-block">
+                <a href="https://github.com/zelaki/CoReDi" target="_blank"
+                  class="external-link button is-large is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+              <!-- ArXiv abstract Link -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2604.17492" target="_blank"
+                  class="external-link button is-large is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <!-- Previous paper Link -->
+              <span class="link-block">
+                <a href="https://representationdiffusion.github.io/" target="_blank"
+                  class="external-link button is-large is-rounded is-dark">
+                  <span class="icon">
+                    <span role="img" aria-label="web">🌐</span>
+                  </span>
+                  <span>ReDi</span>
+                </a>
+              </span>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<style>
+  code {
+    color: black !important;  /* Forces text color to black */
+    font-weight: normal;
+  }
+</style>
+
+<!-- Teaser figure-->
+<section class="hero teaser">
+  <div class="container is-fullhd" style="max-width: 80%; padding: 0 5%;">
+    <div class="hero-body" style="width: 70%; margin: 0 auto;">
+      <img src="static/images/teaser.png" alt="Teaser: evolution of coevolving representations during training" id="tree" style="height: 100%; width: 100%; object-fit: cover;">
+      <h2 class="subtitle has-text-left" style="font-size: 1rem; max-width: 100%; margin: auto;">
+         Evolution of the representations throughout <span class="texttt">CoReDi</span> training. As training progresses, the coevolving representations develop increasingly structured and semantically meaningful spatial organization.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-fullhd">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-quarters">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Joint image–feature generative modeling has recently emerged as an effective strategy
+            for improving diffusion training by coupling low-level VAE latents with high-level semantic
+            features extracted from pretrained visual encoders. However, existing approaches rely
+            on a fixed representation space, constructed independently of the generative objective
+            and kept unchanged during training. We argue that the representation space guiding diffusion
+            should itself adapt to the generative task. To this end, we propose Coevolving Representation
+            Diffusion (<span class="texttt">CoReDi</span>), a framework in which the semantic representation space evolves during training
+            by learning a lightweight linear projection jointly with the diffusion model. While naïvely
+            optimizing this projection leads to degenerate solutions, we show that stable coevolution
+            can be achieved through a combination of stop-gradient targets, normalization,
+            and targeted regularization that prevents feature collapse. This formulation
+            enables the semantic space to progressively specialize to the needs of image synthesis,
+            improving its complementarity with image latents. We apply <span class="texttt">CoReDi</span> to both VAE latent
+             diffusion and pixel-space diffusion, demonstrating that adaptive semantic representations
+            improve generative modeling across both settings. Experiments show that <span class="texttt">CoReDi</span> achieves
+             faster convergence and higher sample quality compared to joint diffusion models operating
+              in fixed representation spaces.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Preliminaries -->
+<section class="section hero"></section>
+<div class="container is-max-fullhd">
+  <div class="columns is-centered has-text-centered">
+    <div class="column is-three-quarters">
+      <h2 class="title is-3">Preliminaries: Joint Image-Feature Synthesis</h2>
+
+      <div class="content has-text-justified">
+        <style>
+          ul {
+            padding-left: 50px;
+          }
+
+          li {
+            margin-left: 50px;
+          }
+
+          .teal {
+            color: teal;
+          }
+
+          .purple {
+            color: purple;
+          }
+        </style>
+
+        <p>
+          The joint image–feature generation framework of
+          <a href="https://arxiv.org/abs/2504.16064" target="_blank">ReDi (Kouzelis et al., 2025)</a>
+           trains a single flow matching model to jointly capture
+           <span class="teal">precise low-level features via the VAE latents</span>
+           and <span class="purple">high-level semantic features from a frozen visual encoder</span>.
+           Since the semantic feature dimension $D$ greatly exceeds that of the image latents, ReDi reduces it with a
+           <b>fixed PCA projection</b> $\mathbf{P}\in\mathbb{R}^{D\times d}$ computed once before training, yielding
+           $\tilde{\mathbf{z}}_0 = \mathbf{z}_0\mathbf{P}$.
+           Given an image latent $\textcolor{teal}{\mathbf{x}_0}$ and its projected representation $\textcolor{purple}{\tilde{\mathbf{z}}_0}$,
+           a coupled interpolation process is defined as:
+        </p>
+
+        <!-- Equation (centered by default in MathJax) -->
+        \[
+        \begin{aligned}
+        \textcolor{teal}{\mathbf{x}_t} = (1-t)\,\textcolor{teal}{\mathbf{x}_0} + t\,\textcolor{teal}{\boldsymbol{\epsilon}_x}, \quad
+        \textcolor{purple}{\tilde{\mathbf{z}}_t} = (1-t)\,\textcolor{purple}{\tilde{\mathbf{z}}_0} + t\,\textcolor{purple}{\boldsymbol{\epsilon}_z}.
+        \end{aligned}
+        \]
+        <p>
+          A network $\mathbf{v}_\theta(\textcolor{teal}{\mathbf{x}_t}, \textcolor{purple}{\tilde{\mathbf{z}}_t}, t)$ then predicts the velocities for both modalities via two heads,
+          $\textcolor{black}{\mathbf{v}^x_\theta}$ and $\textcolor{black}{\mathbf{v}^z_\theta}$. Training minimizes the joint flow-matching objective:
+        </p>
+        \[
+        \mathcal{L}_{joint} = \underset{\textcolor{teal}{\mathbf{x}_0}, \textcolor{purple}{\tilde{\mathbf{z}}_0}, t}{\mathbb{E}} \Big[
+        \underbrace{\Vert \textcolor{black}{\mathbf{v}^x_\theta}(\textcolor{teal}{\mathbf{x}_t}, \textcolor{purple}{\tilde{\mathbf{z}}_t}, t) - (\textcolor{teal}{\boldsymbol{\epsilon}_x} - \textcolor{teal}{\mathbf{x}_0}) \Vert_2^2}_{\mathcal{L}_{image}}
+        + \lambda_z \underbrace{\Vert \textcolor{black}{\mathbf{v}^z_\theta}(\textcolor{teal}{\mathbf{x}_t}, \textcolor{purple}{\tilde{\mathbf{z}}_t}, t) - (\textcolor{purple}{\boldsymbol{\epsilon}_z} - \textcolor{purple}{\tilde{\mathbf{z}}_0}) \Vert_2^2}_{\mathcal{L}_{rep}} \Big].
+        \]
+        <p>
+          Crucially, in this framework the representation space $\tilde{\mathbf{z}}_0$ is <b>fixed</b>: it is constructed independently of the
+          generative objective and never updated during training. This raises a fundamental question:
+          <i>should the representation space guiding diffusion remain fixed, or should it adapt jointly with the generative model?</i>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Method -->
+<section class="section hero is-light">
+  <div class="container is-max-fullhd">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-quarters">
+        <h2 class="title is-3">Method: Coevolving Representation Diffusion</h2>
+
+        <div class="content has-text-centered">
+          <img src="static/images/method_figure.png" alt="Overview of the CoReDi method" style="width: 95%; height: auto;">
+          <p class="has-text-left" style="font-size: 1rem;">
+            <b>Overview of <span class="texttt">CoReDi</span>.</b> A frozen pretrained encoder extracts semantic features, which are mapped to a
+            lower-dimensional space via a <b>learnable</b> projection $g_\phi$, followed by batch normalization and a regularization loss to
+            prevent collapse. Both the noisy image tokens and the noisy <i>coevolving</i> feature tokens are fed to a diffusion backbone that jointly
+            predicts the image and representation velocities. A <b>stop-gradient</b> is applied through the clean representation target, allowing the
+            projection to coevolve with the generative model without degeneracy.
+          </p>
+        </div>
+
+        <div class="content has-text-justified">
+          <p>
+            Instead of a fixed PCA projection, <span class="texttt">CoReDi</span> learns an adaptive projection $g_\phi(\cdot)$ <b>jointly</b> with the
+            generative model. Given the frozen encoder output $\mathbf{z}_0 = \mathrm{VE}(\mathbf{x}_0)$, we replace the fixed mapping with a learnable
+            linear layer $\tilde{\mathbf{z}}_0 = g_\phi(\mathbf{z}_0) = \mathbf{z}_0\mathbf{W}_\phi$, with $\mathbf{W}_\phi \in \mathbb{R}^{D\times d}$.
+            Unlike PCA, $g_\phi$ adapts throughout training, letting the representation space <i>evolve</i> alongside the generative model to better assist
+            image synthesis.
+          </p>
+          <p>
+            Naïvely optimizing $g_\phi$ leads to degenerate solutions, since both the representation input and its denoising target become trainable.
+            Through systematic analysis, we identify <b>three necessary ingredients</b> for stable coevolution:
+          </p>
+          <ul style="list-style-type: disc;">
+            <li>
+              <b>Stop-gradient</b> in the representation diffusion target. We stop gradients through the clean projected target used in the representation
+              loss, $\mathcal{L}_{rep} = \Vert \mathbf{v}^z_\theta(\mathbf{x}_t, \tilde{\mathbf{z}}_t, t) - (\boldsymbol{\epsilon}_z - \mathrm{sg}(\tilde{\mathbf{z}}_0)) \Vert_2^2$,
+              preventing the model from trivially minimizing the loss by collapsing the target.
+            </li>
+            <li>
+              <b>Batch normalization</b> after the projection. This stabilizes feature scale (preserving the intended noise schedule) and acts as an
+              implicit regularizer against per-sample collapse. We omit the affine parameters, using normalization solely to control input scale.
+            </li>
+            <li>
+              <b>Explicit regularization</b> against feature collapse. Even with stop-gradient and batch normalization, individual feature channels can
+              fail to carry distinct, meaningful variation. Targeted regularizers keep the learned representation expressive and complementary to the
+              image latents.
+            </li>
+          </ul>
+          <p>
+            The full model is trained end-to-end, jointly optimizing the diffusion parameters $\theta$ and the projection parameters $\phi$:
+          </p>
+          \[
+          \mathcal{L}(\theta, \phi) = \mathcal{L}_{image}(\theta, \phi) + \lambda_z\,\mathcal{L}_{rep}(\theta, \phi) + \lambda_{reg}\,\mathcal{L}_{reg}(\phi).
+          \]
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Regularization -->
+<section class="section hero">
+  <div class="container is-max-fullhd">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-quarters">
+        <h2 class="title is-3">Regularization Prevents Feature Collapse</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            Batch normalization implicitly prevents <i>sample</i> collapse, but learned projections can still exhibit <b>feature collapse</b>, where
+            individual channels fail to vary meaningfully or simply encode redundant information. We explore three simple yet effective regularizers
+            $\mathcal{L}_{reg} \in \{\mathcal{L}_{var}, \mathcal{L}_{orth}, \mathcal{L}_{cov}\}$:
+          </p>
+          <ul style="list-style-type: disc;">
+            <li>
+              <b>Feature Variance</b> ($\mathcal{L}_{var}$): a hinge loss encouraging each feature vector to maintain a minimum standard deviation
+              across the channel dimension.
+            </li>
+            <li>
+              <b>Orthogonality</b> ($\mathcal{L}_{orth}$): penalizes $\Vert \mathbf{W}_\phi^\top \mathbf{W}_\phi - \mathbf{I} \Vert_F^2$, structurally
+              enforcing distinct projection directions.
+            </li>
+            <li>
+              <b>Covariance</b> ($\mathcal{L}_{cov}$): decorrelates channels by penalizing the off-diagonal entries of the channel covariance matrix.
+            </li>
+          </ul>
+        </div>
+
+        <div class="content has-text-centered">
+          <img src="static/images/with_without_regularization.png" alt="Effect of regularization on the learned channels" style="width: 90%; height: auto;">
+          <p class="has-text-left" style="font-size: 1rem;">
+            Visualization of all 8 channels of the coevolving representation at 200K steps. <b>Without regularization</b> (left), the projected channels
+            collapse and fail to capture diverse semantic information. <b>Feature Variance regularization</b> (right) successfully prevents collapse,
+            yielding semantically meaningful channel activations. We find Feature Variance to be the most effective among the explored strategies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Results: acceleration & representations -->
+<section class="section hero is-light">
+  <div class="container is-max-fullhd">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-quarters">
+        <h2 class="title is-3">Faster Convergence with Cleaner Representations</h2>
+
+        <div class="content has-text-centered">
+          <img src="static/images/representation_and_acceleration.png" alt="Learned representations and convergence acceleration" style="width: 95%; height: auto;">
+          <p class="has-text-left" style="font-size: 1rem;">
+            <b>(Left)</b> Comparison of fixed PCA and learned <span class="texttt">CoReDi</span> representations for DINOv2 and MOCOv3. The learned
+            projections yield cleaner, more structured representations with coherent spatial organization, while the fixed PCA projections produce
+            noisier, less semantically meaningful activations.
+            <b>(Right)</b> By jointly adapting the representation space alongside the generative model, <span class="texttt">CoReDi</span> consistently
+            speeds up convergence. In latent space <b>(top)</b> it outperforms ReDi and converges $\sim$13$\times$ faster than REPA; in pixel space
+            <b>(bottom)</b> it improves convergence by $\times$2 over DeCo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Results: quantitative -->
+<section class="section hero">
+  <div class="container is-max-fullhd">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-quarters">
+        <h2 class="title is-3">State-of-the-Art Generative Performance</h2>
+
+        <div class="content has-text-centered">
+          <img src="static/images/main_results.png" alt="Quantitative results on ImageNet 256x256" style="width: 95%; height: auto;">
+          <p class="has-text-left" style="font-size: 1rem;">
+            Results on ImageNet 256$\times$256. <b>(Left)</b> Without classifier-free guidance, <span class="texttt">CoReDi</span> matches the best
+            FID of ReDi-XL/2 (3.3) using only <b>2M iterations instead of 4M</b>, and outperforms REPA-XL/2 (5.9) and SiT-XL/2 (8.3 at 7M).
+            <b>(Right)</b> With classifier-free guidance, <span class="texttt">CoReDi</span> reaches an FID of <b>1.58</b> after only 400 epochs,
+            improving over REPA (1.80) and ReDi (1.72) while halving the training steps.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Results: spatial structure -->
+<section class="section hero is-light">
+  <div class="container is-max-fullhd">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-quarters">
+        <h2 class="title is-3">Coevolving Representations Develop Spatial Structure</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            Recent work suggests that the <i>spatial structure</i> of visual representations, rather than their global semantic quality, is the primary
+            driver of generation performance. We measure this with three spatial self-similarity metrics &mdash; LDS, CDS, and RMSC &mdash; over the
+            course of training. All three improve consistently and surpass the fixed PCA projection of ReDi (dashed lines), indicating that the
+            coevolving representation space naturally develops richer spatial organization beneficial for image synthesis.
+          </p>
+        </div>
+
+        <div class="content has-text-centered">
+          <img src="static/images/spatial_metrics.png" alt="Spatial structure metrics during training" style="width: 90%; height: auto;">
+          <p class="has-text-left" style="font-size: 1rem;">
+            Spatial structure of coevolving representations during training for <span class="texttt">CoReDi</span> with DINOv2 (top) and MOCOv3 (bottom),
+            measured by LDS, CDS, and RMSC. Dashed horizontal lines indicate the fixed PCA projections used in ReDi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <center><h2 class="title">Cite Us</h2></center>
+    <style>
+        .code-container {
+            position: relative;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background-color: #0056b3;
+        }
+
+        pre {
+            margin: 0;
+            padding-right: 170px; /* To avoid overlapping with the button */
+            overflow-x: auto;
+        }
+    </style>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copyToClipboard()">Copy</button>
+        <pre><code id="code-snippet">
+@article{kouzelis2026coredi,
+  title={Coevolving Representations in Joint Image-Feature Diffusion},
+  author={Kouzelis, Theodoros and Gidaris, Spyros and Komodakis, Nikos},
+  journal={arXiv preprint arXiv:2604.17492},
+  year={2026}
+}
+        </code></pre>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            var code = document.getElementById("code-snippet").innerText;
+            navigator.clipboard.writeText(code).then(function() {
+                alert('Code copied to clipboard!');
+            }, function(err) {
+                alert('Failed to copy text: ', err);
+            });
+        }
+    </script>
+
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
